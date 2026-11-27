@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vensawen | Flower Shop Customer Feedback</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Gentle Serif + Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        blush: {
+                            light: '#FDF4F7',
+                            DEFAULT: '#F8E8EE',
+                            deep: '#E8A0BF',
+                            dark: '#B86B8E'
+                        },
+                        sage: {
+                            light: '#EFF4F1',
+                            DEFAULT: '#D8E2DC',
+                            deep: '#6B8E78',
+                            dark: '#4D6B58'
+                        },
+                        charcoal: {
+                            DEFAULT: '#3D383A',
+                            muted: '#6E6669'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased">
+
+    <!-- Friendly Notification Pop-up (Replaces browser alerts) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. Simple Header & Friendly Welcome -->
+    <header class="bg-white/90 border-b border-blush-deep/25">
+        <div class="max-w-3xl mx-auto px-4 py-8 text-center relative">
+            <!-- Gentle Corner Floral Accent (Left) -->
+            <svg class="hidden sm:block absolute left-4 top-6 w-20 h-20 text-sage-deep/40 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M15 85C35 55 55 35 85 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M35 60C24 52 22 40 30 33C38 40 39 50 35 60Z" fill="#D8E2DC" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="85" cy="15" r="6" fill="#F8E8EE" stroke="#B86B8E" stroke-width="1.3"/>
+            </svg>
+
+            <!-- Gentle Corner Floral Accent (Right) -->
+            <svg class="hidden sm:block absolute right-4 top-6 w-20 h-20 text-blush-dark/35 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M85 85C65 55 45 35 15 15" stroke="#6B8E78" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M65 60C76 52 78 40 70 33C62 40 61 50 65 60Z" fill="#D8E2DC" stroke="#6B8E78" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="6" fill="#F8E8EE" stroke="#B86B8E" stroke-width="1.3"/>
+            </svg>
+
+            <!-- Vensawen Logo & Gentle Floral Icon -->
+            <div class="inline-flex items-center justify-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center border border-blush-deep/40 shadow-sm">
+                    <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 28V14" stroke="#6B8E78" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M16 21C12 21 9 18.5 9 15.5C12 15.5 15 17.5 16 21Z" fill="#D8E2DC" stroke="#6B8E78" stroke-width="1.4"/>
+                        <path d="M16 18C20 18 23 15.5 23 12.5C20 12.5 17 14.5 16 18Z" fill="#D8E2DC" stroke="#6B8E78" stroke-width="1.4"/>
+                        <circle cx="16" cy="10.5" r="5" fill="#F8E8EE" stroke="#B86B8E" stroke-width="1.5"/>
+                        <circle cx="16" cy="10.5" r="1.8" fill="#E8A0BF"/>
+                    </svg>
+                </div>
+                <span class="font-serif text-4xl font-bold text-charcoal tracking-tight">Vensawen</span>
+            </div>
+
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-blush-dark mt-1">
+                We’d love to hear about your flowers!
+            </h1>
+            <p class="text-sm sm:text-base text-charcoal-muted max-w-lg mx-auto mt-2 leading-relaxed">
+                Thank you for choosing Vensawen. Please take a quick moment to rate our service, share a review, or let us know if anything wasn't quite right.
+            </p>
+        </div>
+    </header>
+
+    <h3 class="font-serif text-2xl font-bold mb-3">
+    About Vensawen
+</h3>
+
+<p class="text-sm text-charcoal-muted leading-relaxed mb-5">
+      Vensawen is a creative flower shop specializing in handmade
+     fuzzy wire flowers. Each flower is carefully crafted with
+     love, creativity, and attention to detail. We create beautiful,
+     long-lasting floral arrangements that make every occasion
+     extra special. Our products are perfect for gifts,
+     decorations, birthdays, anniversaries, and memorable moments.
+</p>
+
+
+<!-- OUR PRODUCTS (1 to 😎 -->
+<div class="space-y-4 mb-6">
+
+  <!-- Product 1 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product1.jpg" alt="Pink Bouquet" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Pink Lily Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Handcrafted pink fuzzy wire lily for sweet and memorable moments</p>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product2.jpg" alt="Purple Tulip Bouquet" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Purple Tulip Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Elegant purple handmade tulips that never fade</p>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product3.jpg" alt="Blue Lily Bouquet" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Blue Rose Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Charming blue fuzzy wire roses crafted with love and detail</p>
+    </div>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product4.jpg" alt="Pink Lily" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Pink Rose Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Soft pink handmade roses perfect for birthdays and special gifts</p>
+    </div>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product5.jpg" alt="Assorted Flower Bouquet" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Assorted Flower Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Colorful mix of roses, tulips, and lilies in one lovely bundle</p>
+    </div>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product6.jpg" alt="Posha Pink Bouquet" class="w-full  h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Pastel Assorted Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Delicate mix of handmade fuzzy wire blooms for home decor and gifts</p>
+    </div>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product7.jpg" alt="Purple Bouquet" class="w-full h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Purple Lily Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Graceful purple lily arrangement handcrafted to last forever</p>
+    </div>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="max-w-md mx-auto bg-white rounded-2xl border border-blush-deep/20 shadow-sm overflow-hidden">
+    <img src="product8.jpg" alt="Red Rose Bouquet" class="w-full  h-auto">
+    <div class="p-3 text-center">
+      <h4 class="font-serif font-bold text-charcoal text-base">Classic Red & Assorted Bouquet</h4>
+      <p class="text-xs text-charcoal-muted mt-0.5">Vibrant red roses paired with colorful fuzzy wire flowers for anniversaries</p>
+    </div>
+  </div>
+
+</div>
+        <!-- Single Straightforward Customer Feedback Card -->
+        <section class="bg-white rounded-3xl border border-blush-deep/30 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-blush-light to-sage-light px-6 py-5 border-b border-blush-deep/20">
+                <h2 class="font-serif text-2xl font-bold text-charcoal">Vensawen Customer Feedback</h2>
+                <p class="text-xs sm:text-sm text-charcoal-muted mt-0.5">Takes less than 1 minute • All feedback helps us serve you better</p>
+            </div>
+
+            <div id="sample-form-wrapper" class="p-6 sm:p-8">
+                <form id="simple-feedback-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+
+                    <!-- Question 1: Name & Phone/Email -->
+                    <div>
+                        <label for="customer-info" class="block text-sm font-semibold text-charcoal mb-1.5">
+                            1. Your Name &amp; Phone or Email <span class="font-normal text-charcoal-muted">(Optional, for follow-ups)</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="customer-info"
+                            placeholder="e.g., Maria Santos — 0917 123 4567"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-deep/30 text-sm focus:outline-none focus:ring-2 focus:ring-blush-deep"
+                        >
+                    </div>
+
+                    <!-- Question 2: What did you order? -->
+                    <div>
+                        <label class="block text-sm font-semibold text-charcoal mb-2">
+                            2. What did you order?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sage-deep/25 hover:border-blush-deep cursor-pointer">
+                                <input type="checkbox" name="order" value="Custom Bouquet" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Custom Bouquet</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sage-deep/25 hover:border-blush-deep cursor-pointer">
+                                <input type="checkbox" name="order" value="Event Arrangement" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Event Arrangement</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sage-deep/25 hover:border-blush-deep cursor-pointer">
+                                <input type="checkbox" name="order" value="Potted Plant" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Potted Plant</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sage-deep/25 hover:border-blush-deep cursor-pointer">
+                                <input type="checkbox" name="order" value="Gift Box" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Gift Box</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-sage-deep/25 hover:border-blush-deep cursor-pointer sm:col-span-2">
+                                <input type="checkbox" name="order" value="Other" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Other</span>
+                            </label>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Question 3: Service Rating (1 to 5 flowers) -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-blush-light/60 border border-blush-deep/25">
+                        <label class="block text-sm font-semibold text-charcoal mb-3">
+                            3. Service Rating <span class="text-blush-dark">*</span>
+                        </label>
+                        <div class="flex items-center justify-between gap-2 max-w-md" id="service-stars">
+                            <!-- 1-5 Flower Buttons injected by JS -->
+                        </div>
+                        <div class="flex justify-between text-xs text-charcoal-muted max-w-md mt-2">
+                            <span>1 = Needs care</span>
+                            <span>5 = Wonderful!</span>
+                        </div>
+                    </div>
+
+                    <!-- Question 4: Product & Freshness Rating (1 to 5 flowers) -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-sage-light/60 border border-sage-deep/25">
+                        <label class="block text-sm font-semibold text-charcoal mb-3">
+                            4. Product &amp; Freshness Rating <span class="text-blush-dark">*</span>
+                        </label>
+                        <div class="flex items-center justify-between gap-2 max-w-md" id="product-stars">
+                            <!-- 1-5 Flower Buttons injected by JS -->
+                        </div>
+                        <div class="flex justify-between text-xs text-charcoal-muted max-w-md mt-2">
+                            <span>1 = Wilted</span>
+                            <span>5 = Fresh &amp; Lovely!</span>
+                        </div>
+                    </div>
+
+                    <!-- Question 5: What did you love? (Product Review) -->
+                    <div>
+                        <label for="product-review" class="block text-sm font-semibold text-charcoal mb-1.5">
+                            5. What did you love most? <span class="font-normal text-charcoal-muted">(Product Review)</span>
+                        </label>
+                        <textarea
+                            id="product-review"
+                            rows="3"
+                            placeholder="Tell us what made you smile about your flowers..."
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-deep/30 text-sm focus:outline-none focus:ring-2 focus:ring-blush-deep"
+                        ></textarea>
+                    </div>
+
+                    <!-- Question 6: Complaints or Issues -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-blush-deep/25 space-y-3">
+                        <label class="block text-sm font-semibold text-charcoal">
+                            6. Any complaints or issues? <span class="font-normal text-charcoal-muted">(Let us make it right)</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-sage-deep/20 cursor-pointer">
+                                <input type="checkbox" name="issues" value="No issues" class="w-4 h-4 accent-[#6B8E78]">
+                                <span class="text-sm font-medium text-sage-dark">No issues</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-sage-deep/20 cursor-pointer">
+                                <input type="checkbox" name="issues" value="Late delivery" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Late delivery</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-sage-deep/20 cursor-pointer">
+                                <input type="checkbox" name="issues" value="Wilted flowers" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Wilted flowers</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-sage-deep/20 cursor-pointer">
+                                <input type="checkbox" name="issues" value="Wrong order" class="w-4 h-4 accent-[#B86B8E]">
+                                <span class="text-sm">Wrong order</span>
+                            </label>
+                        </div>
+                        <textarea
+                            id="complaint-note"
+                            rows="2"
+                            placeholder="If anything went wrong, please explain here so Vensawen can make it right..."
+                            class="w-full px-4 py-3 rounded-xl bg-white border border-sage-deep/30 text-sm focus:outline-none focus:ring-2 focus:ring-blush-deep mt-2"
+                        ></textarea>
+                    </div>
+
+                    <!-- Big Friendly Submit Button -->
+                    <button
+                        type="submit"
+                        class="w-full py-4 px-6 rounded-2xl bg-blush-dark hover:opacity-95 text-white font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Send Feedback</span>
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="text-center py-8 px-4 text-xs text-charcoal-muted border-t border-blush-deep/20 bg-white/60">
+        <p class="font-serif text-lg font-bold text-charcoal mb-1">Vensawen</p>
+        <p>Fresh Blooms &amp; Warm Customer Care</p>
+    </footer>
+
+    <!-- Simple JavaScript -->
+    <script>
+        let serviceScore = 0;
+        let productScore = 0;
+        let initialFormHTML = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initialFormHTML = document.getElementById('sample-form-wrapper').innerHTML;
+            buildRatingButtons('service-stars', 'service');
+            buildRatingButtons('product-stars', 'product');
+            lucide.createIcons();
+        });
+
+        // Show friendly pop-up message
+        function showMessage(text, isError = false) {
+            const container = document.getElementById('toast-container');
+            const box = document.createElement('div');
+            box.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-md text-xs sm:text-sm font-medium border transition-all ${
+                isError
+                    ? 'bg-blush text-blush-dark border-blush-deep'
+                    : 'bg-white text-charcoal border-sage-deep/40'
+            }`;
